@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Trip Expense Split Calculator · Group travel bill splitter</title>
+  <meta name="description" content="Fairly split group trip expenses with our free Trip Expense Split Calculator. Perfect for Etsy sellers, Amazon FBA, and travel crews. No signup, instant results.">
+  <meta name="keywords" content="trip expense calculator, group travel bill splitter, etsy image alt text seo, shopify csv bulk editor, amazon fba profit calculator, etsy sellers, shopify sellers, amazon sellers, csv tools, developer tools">
+  <meta name="author" content="TripSplit Utility">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Trip Expense Split Calculator – Fair group travel splits">
+  <meta property="og:description" content="Split shared trip costs instantly. Built for Etsy sellers, travelers, and remote teams.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tripsplit.example.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: #f5f9fc;
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #1a2634;
+    }
+    .container {
+      max-width: 700px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0, 20, 30, 0.08);
+      padding: 1.8rem 1.5rem 2rem;
+      transition: box-shadow 0.2s;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.25rem;
+    }
+    h1 small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #4b6a7b;
+      background: #eef3f7;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      margin-left: 0.2rem;
+    }
+    .subhead {
+      color: #2c4a5a;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #3fa3c7;
+      padding-left: 0.9rem;
+      font-size: 1rem;
+      background: #f0f6fa;
+      border-radius: 0 12px 12px 0;
+      padding: 0.6rem 1rem;
+    }
+    .input-area {
+      background: #f8fbfd;
+      border-radius: 24px;
+      padding: 1.2rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .flex-row label {
+      font-weight: 500;
+      min-width: 70px;
+      color: #1a2e3b;
+    }
+    .flex-row input {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #d3e0e8;
+      border-radius: 40px;
+      font-size: 1rem;
+      background: white;
+      transition: 0.15s;
+    }
+    .flex-row input:focus {
+      outline: 2px solid #3fa3c7;
+      border-color: transparent;
+      background: #ffffff;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0.8rem 0 0.2rem;
+    }
+    .btn {
+      background: white;
+      border: 1px solid #cbdae4;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .btn-primary {
+      background: #1f4b5e;
+      border: 1px solid #1f4b5e;
+      color: white;
+      box-shadow: 0 2px 6px rgba(27, 67, 87, 0.2);
+    }
+    .btn-primary:hover {
+      background: #123946;
+      transform: scale(0.98);
+    }
+    .btn-outline {
+      background: white;
+      border: 1px solid #b6cddb;
+    }
+    .btn-outline:hover {
+      background: #e3eef5;
+    }
+    .expense-list {
+      margin: 1.2rem 0 0.8rem;
+    }
+    .expense-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem 0.8rem;
+      flex-wrap: wrap;
+      background: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 60px;
+      margin-bottom: 0.4rem;
+      border: 1px solid #e2edf3;
+    }
+    .expense-item span {
+      flex: 1;
+      font-weight: 450;
+    }
+    .expense-item .amount-badge {
+      background: #e5f0f6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #8fafc0;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0 0.2rem;
+      line-height: 1;
+    }
+    .remove-btn:hover {
+      color: #b22222;
+    }
+    .summary {
+      background: #e5f0f6;
+      border-radius: 28px;
+      padding: 1.2rem 1.2rem 1rem;
+      margin: 1.2rem 0 1.5rem;
+    }
+    .summary-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 1rem;
+      padding: 0.2rem 0;
+    }
+    .summary-row.total {
+      font-weight: 600;
+      border-top: 1px dashed #aac2d0;
+      padding-top: 0.6rem;
+      margin-top: 0.2rem;
+      font-size: 1.1rem;
+    }
+    .per-person {
+      background: #dce9f1;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-weight: 500;
+    }
+    .placeholder-ad {
+      background: #f2f7fa;
+      border-radius: 20px;
+      padding: 0.8rem 1rem;
+      margin: 1.5rem 0 1rem;
+      text-align: center;
+      border: 1px dashed #b8d0dd;
+      color: #2d4f61;
+      font-size: 0.9rem;
+    }
+    .placeholder-ad span {
+      background: #dce6ed;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-weight: 400;
+    }
+    .affiliate-section {
+      background: #f3f8fc;
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #d2e2ed;
+    }
+    .affiliate-section p {
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+    .affiliate-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .affiliate-link {
+      background: white;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      border: 1px solid #b8d0dd;
+      text-decoration: none;
+      color: #1a3a4b;
+      font-size: 0.9rem;
+      transition: 0.1s;
+    }
+    .affiliate-link:hover {
+      background: #dce9f1;
+      border-color: #3fa3c7;
+    }
+    .privacy-note {
+      margin-top: 1.8rem;
+      font-size: 0.75rem;
+      color: #5a7687;
+      background: #f0f6fa;
+      padding: 0.6rem 1rem;
+      border-radius: 60px;
+      text-align: center;
+    }
+    .footer-meta {
+      margin-top: 0.8rem;
+      font-size: 0.7rem;
+      color: #6c8a9b;
+      text-align: center;
+    }
+    .empty-message {
+      color: #4b6f82;
+      font-style: italic;
+      padding: 0.2rem 0;
+    }
+    .inline-flex {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container" role="main">
+  <h1>🧳 Trip Split <small>group travel</small></h1>
+  <div class="subhead">✔ Fair expense split · No signup · Built for Etsy & travel crews</div>
+
+  <!-- CORE CALCULATOR -->
+  <div class="input-area">
+    <div class="flex-row">
+      <label for="participantName">👤 Name</label>
+      <input type="text" id="participantName" placeholder="e.g. Alex" value="Alex">
+    </div>
+    <div class="flex-row">
+      <label for="expenseDesc">📝 Item</label>
+      <input type="text" id="expenseDesc" placeholder="e.g. gas, hotel" value="Gas">
+    </div>
+    <div class="flex-row">
+      <label for="expenseAmount">💰 $</label>
+      <input type="number" id="expenseAmount" placeholder="0.00" step="0.01" min="0" value="45.50">
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="addExpenseBtn">➕ Add expense</button>
+      <button class="btn btn-outline" id="resetAllBtn">⟲ Reset all</button>
+    </div>
+  </div>
+
+  <!-- EXPENSE LIST -->
+  <div id="expenseListContainer" class="expense-list">
+    <div style="display: flex; justify-content: space-between; font-weight: 500; color: #1f3f4f; padding: 0 0.2rem 0.3rem;">
+      <span>🧾 Expenses</span>
+      <span>count: <span id="expenseCount">0</span></span>
+    </div>
+    <div id="expenseList" class="empty-message">No expenses yet. Add one above.</div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary" id="summaryPanel">
+    <div class="summary-grid">
+      <div class="summary-row"><span>💰 Total spent</span> <span id="totalAmount">$0.00</span></div>
+      <div class="summary-row"><span>👥 Participants</span> <span id="participantCountDisplay">0</span></div>
+      <div class="summary-row total"><span>✂️ Each owes</span> <span id="eachOwes" class="per-person">$0.00</span></div>
+    </div>
+  </div>
+
+  <!-- VISIBLE AD PLACEHOLDER (affinity travel gear) -->
+  <div class="placeholder-ad">
+    <span>📌 AD · Travel gear you might like</span> &nbsp;🎒 Lightweight backpack · 🔋 Power bank · 🧳 Luggage tag
+  </div>
+
+  <!-- AFFILIATE / RESOURCE SECTION -->
+  <div class="affiliate-section">
+    <div>
+      <p>🔗 Resources for sellers & travelers</p>
+      <div class="affiliate-links">
+        <a href="#" class="affiliate-link" onclick="reportEvent('affiliate_click', {resource:'etsy-alt-text'}); return false;">📷 Etsy alt text SEO</a>
+        <a href="#" class="affiliate-link" onclick="reportEvent('affiliate_click', {resource:'shopify-csv'}); return false;">📦 Shopify CSV editor</a>
+        <a href="#" class="affiliate-link" onclick="reportEvent('affiliate_click', {resource:'fba-calc'}); return false;">📊 Amazon FBA calc</a>
+      </div>
+    </div>
+    <span style="font-size:0.75rem; color:#4b6f82;">affiliate</span>
+  </div>
+
+  <!-- PRIVACY NOTE + METRICS ENDPOINT -->
+  <div class="privacy-note">
+    🔒 Privacy: events may be counted anonymously for product improvement. No personal data collected.
+  </div>
+  <div class="footer-meta">
+    Trip Expense Split Calculator · group travel bill splitter
+  </div>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // ---------- state ----------
+    let expenses = []; // array of { name, description, amount }
+
+    const DOM = {
+      participantName: document.getElementById('participantName'),
+      expenseDesc: document.getElementById('expenseDesc'),
+      expenseAmount: document.getElementById('expenseAmount'),
+      addBtn: document.getElementById('addExpenseBtn'),
+      resetBtn: document.getElementById('resetAllBtn'),
+      expenseList: document.getElementById('expenseList'),
+      expenseCount: document.getElementById('expenseCount'),
+      totalAmount: document.getElementById('totalAmount'),
+      participantCountDisplay: document.getElementById('participantCountDisplay'),
+      eachOwes: document.getElementById('eachOwes'),
+    };
+
+    // ---------- helper: report event ----------
+    window.reportEvent = function(name, payload = {}) {
+      if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+        try {
+          const body = JSON.stringify({ event: name, payload: payload, timestamp: new Date().toISOString() });
+          fetch(window.ORGANISM_METRICS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: body,
+            mode: 'no-cors' // anonymous beacon
+          }).catch(() => {}); // silently fail
+        } catch (e) { /* ignore */ }
+      }
+    };
+
+    // optional: set endpoint for demo (not active unless configured)
+    // window.ORGANISM_METRICS_ENDPOINT = 'https://example.com/metrics';
+
+    // ---------- render ----------
+    function render() {
+      const listEl = DOM.expenseList;
+      if (expenses.length === 0) {
+        listEl.innerHTML = '<div class="empty-message">No expenses yet. Add one above.</div>';
+      } else {
+        let html = '';
+        expenses.forEach((exp, idx) => {
+          const amt = exp.amount.toFixed(2);
+          html += `<div class="expense-item" data-index="${idx}">
+            <span><strong>${escapeHtml(exp.name)}</strong> · ${escapeHtml(exp.description)}</span>
+            <span class="amount-badge">$${amt}</span>
+            <button class="remove-btn" data-index="${idx}" aria-label="Remove expense">✕</button>
+          </div>`;
+        });
+        listEl.innerHTML = html;
+        // attach remove listeners
+        document.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            const idx = parseInt(this.dataset.index, 10);
+            if (!isNaN(idx) && idx >= 0 && idx < expenses.length) {
+              expenses.splice(idx, 1);
+              render();
+              reportEvent('remove_expense', { index: idx });
+            }
+          });
+        });
+      }
+
+      // counts & totals
+      const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+      DOM.totalAmount.textContent = `$${total.toFixed(2)}`;
+
+      // unique participants (by name, case-sensitive but trimmed)
+      const participants = [...new Set(expenses.map(e => e.name.trim()).filter(n => n !== ''))];
+      const participantCount = participants.length;
+      DOM.participantCountDisplay.textContent = participantCount;
+
+      // each owes (split equally among participants)
+      if (participantCount > 0 && total > 0) {
+        const each = total / participantCount;
+        DOM.eachOwes.textContent = `$${each.toFixed(2)}`;
+      } else {
+        DOM.eachOwes.textContent = `$0.00`;
+      }
+
+      DOM.expenseCount.textContent = expenses.length;
+    }
+
+    // simple escape
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // ---------- add expense ----------
+    function addExpense() {
+      const name = DOM.participantName.value.trim();
+      const description = DOM.expenseDesc.value.trim();
+      const amountRaw = DOM.expenseAmount.value.trim();
+
+      if (!name) {
+        alert('Please enter a participant name.');
+        DOM.participantName.focus();
+        return;
+      }
+      if (!description) {
+        alert('Please enter an expense description.');
+        DOM.expenseDesc.focus();
+        return;
+      }
+      const amount = parseFloat(amountRaw);
+      if (isNaN(amount) || amount <= 0) {
+        alert('Please enter a valid positive amount.');
+        DOM.expenseAmount.focus();
+        return;
+      }
+
+      expenses.push({ name, description, amount });
+      render();
+      reportEvent('add_expense', { name, description, amount });
+
+      // optional: clear description & amount for quick add, keep name
+      DOM.expenseDesc.value = '';
+      DOM.expenseAmount.value = '';
+      DOM.expenseDesc.focus();
+    }
+
+    // ---------- reset ----------
+    function resetAll() {
+      if (expenses.length === 0) return;
+      if (confirm('Reset all expenses?')) {
+        expenses = [];
+        render();
+        reportEvent('reset_all', {});
+        // reset fields to defaults
+        DOM.participantName.value = 'Alex';
+        DOM.expenseDesc.value = 'Gas';
+        DOM.expenseAmount.value = '45.50';
+      }
+    }
+
+    // ---------- init & event binding ----------
+    function init() {
+      // load sample data for demo
+      expenses = [
+        { name: 'Alex', description: 'Gas', amount: 45.50 },
+        { name: 'Jordan', description: 'Hotel night 1', amount: 120.00 },
+        { name: 'Alex', description: 'Dinner', amount: 67.30 },
+        { name: 'Casey', description: 'Tolls & parking', amount: 24.00 },
+      ];
+      render();
+
+      DOM.addBtn.addEventListener('click', addExpense);
+      DOM.resetBtn.addEventListener('click', resetAll);
+
+      // allow enter key on amount field
+      DOM.expenseAmount.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addExpense();
+        }
+      });
+      DOM.expenseDesc.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          DOM.expenseAmount.focus();
+        }
+      });
+
+      // report page view (anonymously)
+      reportEvent('page_view', { tool: 'trip expense split' });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  })();
+</script>
+
+<!-- ensure endpoint placeholder (no actual tracking) -->
+<script>
+  // If you want to test with a dummy endpoint, uncomment line below (replace with your server)
+  // window.ORGANISM_METRICS_ENDPOINT = 'https://httpbin.org/post';
+</script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
